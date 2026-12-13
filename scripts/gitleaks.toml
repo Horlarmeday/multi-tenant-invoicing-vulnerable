@@ -1,0 +1,8 @@
+title = "Leak gate for this repository"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "The committed JWT secret in .env.example is planted vulnerability V6, documented in PLANTED.md"
+paths = ['''^\.env\.example$''']
