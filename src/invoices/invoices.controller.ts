@@ -57,8 +57,8 @@ export class InvoicesController {
   }
 
   @Get(':id')
-  get(@Param('id', ParseUUIDPipe) id: string): Promise<InvoiceView> {
-    return this.invoices.findById(id);
+  get(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string): Promise<InvoiceView> {
+    return this.invoices.findById(user.organizationId, id);
   }
 
   @Post()
