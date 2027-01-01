@@ -53,8 +53,8 @@ export class InvoicesService {
     );
   }
 
-  async findById(id: string): Promise<InvoiceView> {
-    const invoice = await this.invoices.findOne({ where: { id } });
+  async findById(organizationId: string, id: string): Promise<InvoiceView> {
+    const invoice = await this.invoices.findOne({ where: { id, organizationId } });
     if (!invoice) {
       throw new NotFoundException();
     }
