@@ -1,6 +1,6 @@
 import { Body, Controller, Get, NotFoundException, Param, ParseUUIDPipe, Post, UseGuards } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { IsEmail, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { IsEmail, IsString, MaxLength } from 'class-validator';
 import { Repository } from 'typeorm';
 import { CurrentUser } from '../auth/current-user.decorator.js';
 import type { AuthUser } from '../auth/auth.types.js';
@@ -14,10 +14,6 @@ class CreateCustomerDto {
 
   @IsEmail()
   email: string;
-
-  @IsOptional()
-  @IsUUID()
-  organizationId?: string;
 }
 
 @Controller('customers')
@@ -45,7 +41,7 @@ export class CustomersController {
       this.customers.create({
         name: dto.name,
         email: dto.email,
-        organizationId: dto.organizationId ?? user.organizationId,
+        organizationId: user.organizationId,
       }),
     );
   }
