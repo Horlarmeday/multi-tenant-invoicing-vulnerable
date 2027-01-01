@@ -36,7 +36,7 @@ export class ReportsController {
 
   @Get('revenue')
   async revenue(@CurrentUser() user: AuthUser, @Query() query: RevenueQueryDto): Promise<RevenueReport[]> {
-    const cacheKey = `report:revenue:${query.year}`;
+    const cacheKey = `report:revenue:${user.organizationId}:${query.year}`;
     const cached = await this.redis.get(cacheKey);
     if (cached) {
       return JSON.parse(cached) as RevenueReport[];
