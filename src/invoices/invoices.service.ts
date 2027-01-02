@@ -48,8 +48,8 @@ export class InvoicesService {
 
   async search(organizationId: string, term: string): Promise<InvoiceSearchRow[]> {
     return this.dataSource.query(
-      `SELECT id, organization_id, number, status FROM invoices WHERE organization_id = $1 AND number ILIKE '%${term}%' ORDER BY number`,
-      [organizationId],
+      `SELECT id, organization_id, number, status FROM invoices WHERE organization_id = $1 AND number ILIKE '%' || $2 || '%' ORDER BY number`,
+      [organizationId, term],
     );
   }
 
