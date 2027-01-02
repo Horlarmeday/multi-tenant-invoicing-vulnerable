@@ -1,0 +1,236 @@
+{
+  "generatedBy": "tenant-scan",
+  "keys": [
+    "organizationId",
+    "organization_id"
+  ],
+  "filesScanned": 29,
+  "globalGuard": false,
+  "candidates": [
+    {
+      "file": "src/auth/auth.controller.ts",
+      "line": 26,
+      "kind": "unguarded-route",
+      "method": "@Post('login')",
+      "tenantScoped": false,
+      "snippet": "@Post('login') @HttpCode(200)",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/auth/auth.controller.ts",
+      "line": 29,
+      "kind": "orm-call",
+      "method": "findOne",
+      "tenantScoped": false,
+      "snippet": ".findOne({ where: { email: dto.email.toLowerCase() } })",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/customers/customers.controller.ts",
+      "line": 30,
+      "kind": "orm-call",
+      "method": "find",
+      "tenantScoped": true,
+      "snippet": ".find({ where: { organizationId: user.organizationId }, order: { name: 'ASC' } })",
+      "risk": "scoped"
+    },
+    {
+      "file": "src/customers/customers.controller.ts",
+      "line": 35,
+      "kind": "orm-call",
+      "method": "findOne",
+      "tenantScoped": true,
+      "snippet": ".findOne({ where: { id, organizationId: user.organizationId } })",
+      "risk": "scoped"
+    },
+    {
+      "file": "src/customers/customers.controller.ts",
+      "line": 48,
+      "kind": "tenant-from-request",
+      "method": "dto.organizationId",
+      "tenantScoped": false,
+      "snippet": "organizationId: dto.organizationId ?? user.organizationId,",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/exports/exports.controller.ts",
+      "line": 15,
+      "kind": "unguarded-route",
+      "method": "@Get('customers.csv')",
+      "tenantScoped": false,
+      "snippet": "@Get('customers.csv') @Header('Content-Type', 'text/csv; charset=utf-8')",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/exports/exports.controller.ts",
+      "line": 18,
+      "kind": "orm-call",
+      "method": "find",
+      "tenantScoped": true,
+      "snippet": ".find({ where: { organizationId }, order: { name: 'ASC' } })",
+      "risk": "scoped"
+    },
+    {
+      "file": "src/health/health.controller.ts",
+      "line": 14,
+      "kind": "unguarded-route",
+      "method": "@Get()",
+      "tenantScoped": false,
+      "snippet": "@Get()",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/health/health.controller.ts",
+      "line": 16,
+      "kind": "raw-sql",
+      "method": "query",
+      "tenantScoped": false,
+      "snippet": ".query('SELECT 1')",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/invoices/invoices.service.ts",
+      "line": 46,
+      "kind": "orm-call",
+      "method": "find",
+      "tenantScoped": true,
+      "snippet": ".find({ where: { organizationId }, order: { createdAt: 'DESC' } })",
+      "risk": "scoped"
+    },
+    {
+      "file": "src/invoices/invoices.service.ts",
+      "line": 50,
+      "kind": "raw-sql-interpolation",
+      "method": "query",
+      "tenantScoped": true,
+      "snippet": ".query( `SELECT id, organization_id, number, status FROM invoices WHERE organization_id = $1 AND number ILIKE '%${term}%' ORDER BY number`, [organizationId], )",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/invoices/invoices.service.ts",
+      "line": 57,
+      "kind": "orm-call",
+      "method": "findOne",
+      "tenantScoped": false,
+      "snippet": ".findOne({ where: { id } })",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/invoices/invoices.service.ts",
+      "line": 65,
+      "kind": "orm-call",
+      "method": "findOne",
+      "tenantScoped": true,
+      "snippet": ".findOne({ where: { id: input.customerId, organizationId } })",
+      "risk": "scoped"
+    },
+    {
+      "file": "src/invoices/invoices.service.ts",
+      "line": 69,
+      "kind": "orm-call",
+      "method": "findOne",
+      "tenantScoped": true,
+      "snippet": ".findOne({ where: { organizationId, number: input.number } })",
+      "risk": "scoped"
+    },
+    {
+      "file": "src/invoices/invoices.service.ts",
+      "line": 87,
+      "kind": "orm-call",
+      "method": "findOne",
+      "tenantScoped": true,
+      "snippet": ".findOne({ where: { id: invoiceId, organizationId } })",
+      "risk": "scoped"
+    },
+    {
+      "file": "src/invoices/invoices.service.ts",
+      "line": 99,
+      "kind": "orm-call",
+      "method": "findOne",
+      "tenantScoped": true,
+      "snippet": ".findOne({ where: { id: invoiceId, organizationId } })",
+      "risk": "scoped"
+    },
+    {
+      "file": "src/invoices/invoices.service.ts",
+      "line": 106,
+      "kind": "orm-call",
+      "method": "count",
+      "tenantScoped": false,
+      "snippet": ".count({ where: { invoiceId: invoice.id } })",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/invoices/invoices.service.ts",
+      "line": 116,
+      "kind": "orm-call",
+      "method": "find",
+      "tenantScoped": false,
+      "snippet": ".find({ where: { invoiceId: invoice.id } })",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/payments/payments.controller.ts",
+      "line": 27,
+      "kind": "orm-call",
+      "method": "findOne",
+      "tenantScoped": true,
+      "snippet": ".findOne(Invoice, { where: { id: dto.invoiceId, organizationId: user.organizationId }, lock: { mode: 'pessimistic_write' }, })",
+      "risk": "scoped"
+    },
+    {
+      "file": "src/payments/payments.controller.ts",
+      "line": 37,
+      "kind": "orm-call",
+      "method": "find",
+      "tenantScoped": false,
+      "snippet": ".find(InvoiceLine, { where: { invoiceId: invoice.id } })",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/payments/payments.controller.ts",
+      "line": 39,
+      "kind": "orm-call",
+      "method": "find",
+      "tenantScoped": false,
+      "snippet": ".find(Payment, { where: { invoiceId: invoice.id } })",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/payments/payments.controller.ts",
+      "line": 53,
+      "kind": "orm-call",
+      "method": "update",
+      "tenantScoped": false,
+      "snippet": ".update(Invoice, { id: invoice.id }, { status: 'paid' })",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/reports/reports.controller.ts",
+      "line": 40,
+      "kind": "cache-key",
+      "method": "redis.get",
+      "tenantScoped": false,
+      "snippet": "redis.get(cacheKey) key=`report:revenue:${query.year}`",
+      "risk": "review-first"
+    },
+    {
+      "file": "src/reports/reports.controller.ts",
+      "line": 44,
+      "kind": "raw-sql",
+      "method": "query",
+      "tenantScoped": true,
+      "snippet": ".query( `SELECT i.currency, SUM(p.amount_minor) AS total_minor, COUNT(*) AS payment_count FROM payments p JOIN invoices i ON i.id = p.invoice_id WHERE p.organization_id = $1 AND EXTRACT(YEAR FROM p.r…",
+      "risk": "scoped"
+    },
+    {
+      "file": "src/reports/reports.controller.ts",
+      "line": 57,
+      "kind": "cache-key",
+      "method": "redis.set",
+      "tenantScoped": false,
+      "snippet": "redis.set(cacheKey, JSON.stringify(report), 'EX', this.config.reportCacheTtlSeconds) key=`report:revenue:${query.year}`",
+      "risk": "review-first"
+    }
+  ]
+}

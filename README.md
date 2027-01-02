@@ -20,6 +20,7 @@ because each query looks fine on its own.
 - Money as integer minor units (`bigint`), never floats.
 - `PLANTED.md`: the answer key (**spoilers**).
 - `exploits/`: one test per planted bug that passes while the bug is present.
+- `audit-output/`: the results of a recorded audit (**spoilers**).
 - `test/`: a smoke suite of happy paths and the tenant checks that *are* correct.
 
 ## Run it
@@ -68,13 +69,25 @@ test red: that's the evidence the fix works.
 
 ## Auditing it fairly
 
-An audit agent that can read `PLANTED.md` or `exploits/` isn't auditing anything. Run audits on a
-copy with both removed:
+An audit agent that can see the answers isn't auditing anything. `PLANTED.md`, `exploits/`,
+`audit-output/`, this README and `scripts/gitleaks.toml` all give some away. Deleting them from a
+clone is not enough, because git still lists their names. Audit a fresh repository without them:
 
 ```bash
-git clone --depth 1 https://github.com/Horlarmeday/multi-tenant-invoicing-vulnerable audit-target
-rm -rf audit-target/PLANTED.md audit-target/exploits
+git clone https://github.com/Horlarmeday/multi-tenant-invoicing-vulnerable target
+mkdir invoicing-audit
+git -C target archive origin/main -- . ':!PLANTED.md' ':!exploits' ':!audit-output' \
+  ':!README.md' ':!scripts/gitleaks.toml' | tar -x -C invoicing-audit
+cd invoicing-audit && git init -b main && git add -A && git commit -m "Initial commit"
 ```
+
+## Recorded audit
+
+`audit-output/` holds the output of a
+[claude-security-audit](https://github.com/Horlarmeday/claude-security-audit) run on 2027-01-01. It
+found all six planted bugs. Commit `cbbd064` in those files is the audit copy, not a commit in this
+repository. The fixes are open as draft pull requests and are **not meant to be merged**: this
+repository has to stay vulnerable.
 
 ## Leak gate
 

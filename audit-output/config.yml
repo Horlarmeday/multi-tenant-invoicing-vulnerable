@@ -1,0 +1,32 @@
+project: multi-tenant-invoicing-vulnerable
+finding_prefix: SEC  # guessed
+
+apps:
+  - name: api
+    path: .
+    kind: nestjs
+
+orm: typeorm
+
+tenancy:
+  model: column
+  keys: [organizationId, organization_id]
+  source_of_truth: "JWT claim `org`, mapped to `request.user.organizationId` by JwtAuthGuard and read via `@CurrentUser()` in controllers"
+
+cache: redis
+
+high_risk:
+  - path: src/payments
+    kind: payments
+  - path: src/auth
+    kind: auth
+  - path: src/exports  # guessed: bulk personal-data export; no exact kind exists, `admin` is the closest
+    kind: admin  # guessed
+
+exclude:
+  - exploits  # guessed: referenced by package.json and vitest.exploits.config.ts, absent from this checkout; likely the answer key
+
+pr:
+  base: main
+  severity_gate: [Critical, High]  # guessed
+  verify: ["pnpm typecheck", "pnpm lint", "pnpm build", "pnpm test"]  # guessed: `pnpm test` needs `docker compose up -d --build --wait` first

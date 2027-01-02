@@ -1,0 +1,22 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 4,
+  "EndLine": 4,
+  "StartColumn": 2,
+  "EndColumn": 55,
+  "Match": "JWT_SECRET=REDACTED",
+  "Secret": "REDACTED",
+  "File": ".env.example",
+  "SymlinkFile": "",
+  "Commit": "cbbd064a64674f43e352daafe0c1314354ddaaf1",
+  "Entropy": 4.8505697,
+  "Author": "Mahmud Ajao",
+  "Email": "[removed]",
+  "Date": "2027-01-01T07:38:27Z",
+  "Message": "Initial commit\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+  "Tags": [],
+  "Fingerprint": "cbbd064a64674f43e352daafe0c1314354ddaaf1:.env.example:generic-api-key:4"
+ }
+]

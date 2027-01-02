@@ -1,0 +1,4 @@
+audit-api	ran	pnpm audit in .	audit-api.json
+semgrep	ran	docker semgrep/semgrep	semgrep.json
+gitleaks	ran	docker zricethezav/gitleaks, full git history	gitleaks.json
+tenant-scan	ran	keys organizationId,organization_id	tenant-scan.json

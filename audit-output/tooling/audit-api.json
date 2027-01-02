@@ -1,0 +1,171 @@
+{
+  "advisories": {
+    "1251593": {
+      "findings": [
+        {
+          "version": "11.0.9",
+          "paths": [
+            ".>@nestjs/cli>minimatch"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251593,
+      "title": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=11.0.6 <=11.0.9",
+      "patched_versions": ">=11.0.10",
+      "severity": "low",
+      "cwe": "CWE-1321",
+      "github_advisory_id": "GHSA-3924-r96c-gp9w",
+      "url": "https://github.com/advisories/GHSA-3924-r96c-gp9w"
+    },
+    "1255162": {
+      "findings": [
+        {
+          "version": "11.0.9",
+          "paths": [
+            ".>@nestjs/cli>minimatch"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1255162,
+      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=11.0.0 <11.0.25",
+      "patched_versions": ">=11.0.25",
+      "severity": "moderate",
+      "cwe": "CWE-407",
+      "github_advisory_id": "GHSA-p9q2-3w37-w9wr",
+      "url": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr"
+    },
+    "1255206": {
+      "findings": [
+        {
+          "version": "11.0.9",
+          "paths": [
+            ".>@nestjs/cli>minimatch"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1255206,
+      "title": "minimatch: Cache poisoning via `optionsKey()`: `JSON.stringify` maps `null`, `NaN`, and `±Infinity` to the same key for `maxGlobstarRecursion` and `braceExpandMax`",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=11.0.3 <=11.0.11",
+      "patched_versions": ">=11.0.12",
+      "severity": "low",
+      "cwe": "CWE-1289",
+      "github_advisory_id": "GHSA-49wm-jrhm-7jr8",
+      "url": "https://github.com/advisories/GHSA-49wm-jrhm-7jr8"
+    },
+    "1255207": {
+      "findings": [
+        {
+          "version": "11.0.9",
+          "paths": [
+            ".>@nestjs/cli>minimatch"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1255207,
+      "title": "minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits inherited options that `copyOptions()` passes to the matcher",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=11.0.6 <=11.0.10",
+      "patched_versions": ">=11.0.11",
+      "severity": "low",
+      "cwe": "CWE-1321",
+      "github_advisory_id": "GHSA-2mvf-44v5-7m6v",
+      "url": "https://github.com/advisories/GHSA-2mvf-44v5-7m6v"
+    },
+    "1255222": {
+      "findings": [
+        {
+          "version": "1.1.0",
+          "paths": [
+            ".>@nestjs/cli>minimatch>@isaacs/nonrecursive-glob-match"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1255222,
+      "title": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+      "module_name": "@isaacs/nonrecursive-glob-match",
+      "vulnerable_versions": ">=1.0.1 <=1.1.10",
+      "patched_versions": ">=1.1.11",
+      "severity": "moderate",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-69rp-mmxg-f33g",
+      "url": "https://github.com/advisories/GHSA-69rp-mmxg-f33g"
+    },
+    "1255223": {
+      "findings": [
+        {
+          "version": "11.0.9",
+          "paths": [
+            ".>@nestjs/cli>minimatch"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1255223,
+      "title": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=11.0.0 <=11.0.22",
+      "patched_versions": ">=11.0.23",
+      "severity": "moderate",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-69rp-mmxg-f33g",
+      "url": "https://github.com/advisories/GHSA-69rp-mmxg-f33g"
+    },
+    "1255234": {
+      "findings": [
+        {
+          "version": "11.0.9",
+          "paths": [
+            ".>@nestjs/cli>minimatch"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1255234,
+      "title": "minimatch cache weight ignores optimizationLevel:2 row expansion, retaining about 50 MB per 144-byte pattern and exhausting the Node.js heap",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=11.0.8 <11.0.14",
+      "patched_versions": ">=11.0.14",
+      "severity": "moderate",
+      "cwe": "CWE-400, CWE-770",
+      "github_advisory_id": "GHSA-x3pc-7mcg-p4r2",
+      "url": "https://github.com/advisories/GHSA-x3pc-7mcg-p4r2"
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 3,
+      "moderate": 4,
+      "high": 0,
+      "critical": 0
+    },
+    "dependencies": 162,
+    "devDependencies": 227,
+    "optionalDependencies": 74,
+    "totalDependencies": 390
+  }
+}
